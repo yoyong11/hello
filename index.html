@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="가상 대학생 최아연의 농식품 창업 포트폴리오">
+<title>최아연 | 농업과 일상을 잇는 포트폴리오</title>
+<style>
+:root{
+  --bg:#fffaf2;
+  --paper:#fffdf9;
+  --paper-2:#fff4e9;
+  --card:#ffffff;
+  --text:#2d3a2f;
+  --muted:#667566;
+  --line:#f0dfcf;
+  --primary:#63a86b;
+  --primary-deep:#478e53;
+  --primary-soft:#eaf8e8;
+  --accent:#ff9b73;
+  --accent-soft:#ffe5d7;
+  --sun:#ffd972;
+  --peach:#ffcfbd;
+  --pink:#ffbdd3;
+  --yellow:#ffe9a3;
+  --leaf:#8cca78;
+  --shadow:0 14px 40px rgba(199,147,93,.16);
+  --shadow-soft:0 8px 24px rgba(199,147,93,.12);
+  --radius:24px;
+  --max:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at top right, #fff2c9 0, rgba(255,242,201,.55) 18%, transparent 40%),
+    radial-gradient(circle at left 20%, #ffe2d3 0, rgba(255,226,211,.42) 20%, transparent 40%),
+    var(--bg);
+  color:var(--text);
+  font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.75;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+a,button{-webkit-tap-highlight-color:transparent}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.28;letter-spacing:-.04em}
+h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+h3{font-size:1.22rem}
+.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--primary-deep)}
+.muted{color:var(--muted)}
+.notice{
+  background:linear-gradient(90deg,#fff3c8,#ffe4d6);
+  text-align:center;
+  padding:8px 16px;
+  font-size:.78rem;
+  color:#6a5b44;
+  border-bottom:1px solid #f3ddc7;
+}
+.header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:saturate(180%) blur(14px);
+  background:rgba(255,250,242,.86);
+  border-bottom:1px solid rgba(240,223,207,.9);
+}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.03em}
+.brand small{font-size:.74rem;color:#7c8e74;font-weight:700;letter-spacing:.08em}
+.brand svg{width:30px;height:30px;flex-shrink:0}
+.navlinks{display:flex;align-items:center;gap:28px;font-size:.92rem;font-weight:700}
+.navlinks a:hover,.navlinks a[aria-current="location"]{color:var(--primary-deep)}
+.menu-toggle{
+  display:none;border:1px solid var(--line);background:var(--paper);
+  border-radius:12px;padding:8px 13px;color:var(--text);box-shadow:var(--shadow-soft)
+}
+main section{padding:82px 0;scroll-margin-top:8px}
+.hero{padding:64px 0 74px;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+.hero-copy h1{font-size:clamp(2.8rem,6vw,4.9rem);margin:18px 0 18px;font-weight:900;line-height:1.14}
+.hero-copy h1 span{color:var(--primary-deep)}
+.hero-copy p{font-size:1.06rem;max-width:590px;color:#526152}
+.name{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.name strong{font-size:1.2rem}
+.name span{font-size:.88rem;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--primary);border-radius:999px;padding:12px 20px;
+  background:var(--primary);color:#fff;font-weight:800;font-size:.92rem;
+  box-shadow:var(--shadow-soft);
+}
+.btn:hover{background:var(--primary-deep);border-color:var(--primary-deep)}
+.btn.secondary{background:#fff;color:var(--primary-deep);border-color:#d9ead6}
+.btn.secondary:hover{background:var(--primary-soft)}
+.hero-art{
+  background:linear-gradient(180deg,#fffaf4,#fff1e6 55%,#fff7f0);
+  border:1px solid #f2e0d3;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);position:relative
+}
+.hero-art svg{display:block;width:100%;height:auto}
+.art-caption{padding:0 22px 18px;display:flex;justify-content:space-between;gap:10px;font-size:.74rem;color:#80936e;letter-spacing:.09em}
+.band{background:rgba(255,255,255,.7);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}
+.stat{padding:2px 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat strong{display:block;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.35;color:var(--primary-deep);letter-spacing:-.04em}
+.stat span{display:block;font-size:.84rem;color:var(--muted)}
+.section-head{margin-bottom:30px}
+.section-head h2{margin:8px 0 12px}
+.section-head p{max-width:760px;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.43fr);gap:22px;align-items:start}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-soft)
+}
+.panel h3{margin-bottom:14px}
+.panel p+p{margin-top:12px}
+.profile{background:linear-gradient(180deg,#fffefc,#fff7ed)}
+.profile dl{margin:0}
+.profile dt{margin-top:16px;font-size:.8rem;color:var(--muted);font-weight:800}
+.profile dt:first-child{margin-top:0}
+.profile dd{margin:3px 0 0;font-weight:700}
+.about-story{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;min-width:0
+}
+.story-copy p+p{margin-top:13px}
+.scene-motion{
+  position:relative;align-self:start;justify-self:end;
+  width:min(100%,380px);padding:20px 18px 18px;
+  border-radius:28px;background:linear-gradient(180deg,#fffdf9,#fff7ef);
+  border:1px solid #f2e0d2;box-shadow:var(--shadow)
+}
+.scene-motion::before{
+  content:"";position:absolute;inset:12px;border-radius:22px;
+  background:radial-gradient(circle at top, rgba(255,226,190,.48), transparent 42%);
+  pointer-events:none;
+}
+/* 움직이는 그림과 고정된 설명·버튼을 분리해 레이아웃을 보호합니다. */
+.scene-motion{min-width:0;max-width:100%;overflow:hidden}
+.scene-stage{position:relative;min-width:0;padding:34px 22px 22px;overflow:hidden;isolation:isolate}
+.scene-motion-art{display:block;transform-origin:50% 50%;will-change:auto}
+.scene-motion[data-running="true"] .scene-motion-art{will-change:transform}
+.scene-motion svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
+.motion-controls{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.motion-toggle{border:1px solid #bcdcb6;background:#fff;color:#34683b;border-radius:999px;padding:8px 13px;font-size:.79rem;font-weight:800;min-height:40px;white-space:normal}
+.motion-toggle:hover:not(:disabled){background:#eaf8e8}
+.motion-toggle:disabled{cursor:default;opacity:.75}
+.motion-status{font-size:.74rem;color:#667566}
+.motion-toggle[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .scene-motion-art{transform:none!important;will-change:auto!important}
+}
+
+.scene-note{
+  position:relative;margin-top:14px;padding:14px 16px;border-radius:18px;
+  background:var(--paper-2);font-size:.9rem;color:#5f6e5f;border:1px solid #f2decf
+}
+.scene-note strong{display:block;color:var(--primary-deep);margin-bottom:6px;font-size:.95rem}
+.experience{background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,244,233,.7));border-block:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  box-shadow:var(--shadow-soft)
+}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.tag{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--primary-soft);color:var(--primary-deep);font-weight:800;font-size:.76rem}
+.tag.peach{background:var(--accent-soft);color:#9a5739}
+.card p,.card ul{color:var(--muted)}
+.card ul{margin:0;padding-left:20px;font-size:.95rem}
+.text-btn{
+  margin-top:auto;border:0;background:none;padding:7px 0;border-bottom:1px solid #a7d1aa;
+  color:var(--primary-deep);font-weight:800;text-align:left
+}
+.text-btn:hover{color:#df6f4f}
+.project{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+.project-main{padding:34px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.project-main h3{font-size:2rem}
+.project-main p{color:var(--muted)}
+.project-visual{
+  background:linear-gradient(180deg,#72bf7a,#5cab68 60%,#4e9d5a);
+  color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:center;gap:13px
+}
+.project-visual .eyebrow{color:#e9ffe8}
+.season-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.season{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:13px;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.season i{display:block;font-style:normal;font-size:1.45rem;line-height:1.4;margin-bottom:4px}
+.season b{display:block;font-size:.92rem;color:#fff}
+.season span{display:block;font-size:.82rem;color:#eef8eb}
+.project-visual small{font-size:.72rem;color:#eef7eb}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.skill{padding:18px 4px 0;border-top:3px solid #d2e9cf}
+.skill b{display:block;margin-bottom:5px;color:var(--primary-deep)}
+.skill p{font-size:.9rem;color:var(--muted)}
+.roadmap{background:rgba(255,255,255,.65);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:#fff;box-shadow:var(--shadow-soft)}
+.step span{display:inline-block;margin-bottom:14px;font-size:.8rem;font-weight:900;letter-spacing:.08em;color:#e17854}
+.step h3{margin-bottom:10px}
+.step p{font-size:.94rem;color:var(--muted)}
+.contact{padding:60px 0}
+.contact-box{
+  background:linear-gradient(135deg,#72bf7a,#61b66d 45%,#ffbe8d 125%);
+  color:#fff;border-radius:30px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-shadow:var(--shadow)
+}
+.contact-box .eyebrow{color:#efffeb}
+.contact-box h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:8px 0 14px}
+.contact-box p{color:#f7fff5}
+.contact-box a{
+  display:inline-block;background:#fff;color:#489057;padding:13px 18px;border-radius:999px;
+  font-weight:800;font-size:.92rem;white-space:normal;box-shadow:var(--shadow-soft)
+}
+.footer{border-top:1px solid var(--line);padding:24px 0 30px;font-size:.78rem;color:var(--muted)}
+.footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{
+  background:#fff;color:var(--text);border:1px solid var(--line);border-radius:22px;padding:0;
+  width:min(640px,calc(100% - 28px));max-height:85vh;max-height:85dvh;overflow:auto;box-shadow:0 30px 80px rgba(52,64,45,.28)
+}
+dialog::backdrop{background:rgba(75,70,52,.34)}
+.dialog-inner{padding:30px}
+.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:20px}
+.dialog-head h2{font-size:1.68rem;margin-top:6px}
+.close{
+  width:38px;height:38px;flex-shrink:0;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--text);font-size:1.2rem
+}
+.dialog-body h3{font-size:1.05rem;margin:22px 0 8px}
+.dialog-body p,.dialog-body li{font-size:.96rem;color:var(--muted)}
+.dialog-body ul{margin:5px 0 12px;padding-left:20px}
+.dialog-note{border-top:1px solid var(--line);padding-top:14px;margin-top:24px;font-size:.78rem;color:var(--muted)}
+body.modal-open{overflow:hidden}
+
+@media (max-width:980px){
+  .wrap{width:calc(100% - 44px)}
+  .hero{grid-template-columns:1fr;gap:30px;padding:48px 0 60px}
+  .hero-copy{order:1}
+  .hero-art{order:2;max-width:560px}
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+  .about-story{grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:20px}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:800px){
+  .about-grid,.project,.cards,.skills{grid-template-columns:1fr}
+  .about-story{grid-template-columns:1fr}
+  .scene-motion{justify-self:start;width:min(100%,460px)}
+  .contact-box{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:600px){
+  html{scroll-padding-top:74px}
+  .wrap{width:calc(100% - 32px)}
+  .nav{min-height:62px}
+  .menu-toggle{display:block}
+  .navlinks{
+    display:none;position:absolute;top:100%;left:0;right:0;padding:10px 16px 18px;
+    background:rgba(255,250,242,.98);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0
+  }
+  .navlinks.open{display:flex}
+  .navlinks a{padding:11px 14px;border-radius:10px}
+  .navlinks a:hover{background:#fff0e4}
+  .hero{padding:38px 0 46px;gap:24px}
+  .hero-copy h1{font-size:2.7rem}
+  .hero-copy p{font-size:.97rem}
+  .stats{padding:16px 0}
+  .stat{padding:2px 8px}
+  .stat strong{font-size:1.26rem}
+  .stat span{font-size:.72rem;line-height:1.45}
+  main section{padding:52px 0}
+  .panel,.card,.project-main,.project-visual,.step,.contact-box,.dialog-inner{padding:22px}
+  .art-caption{padding:0 16px 14px;font-size:.7rem}
+  .scene-motion{padding:14px 14px 16px;border-radius:24px;order:2}
+  .scene-stage{padding:32px 8px 12px}
+  .motion-controls{justify-content:flex-start}
+  .scene-note{font-size:.88rem}
+}
+/* 첫 화면의 그림: 넉넉한 공간과 자연스러운 색감 */
+#home{padding:0}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:45px 0 48px}
+.hero-copy,.scene-motion{min-width:0}
+.scene-motion{width:100%;max-width:560px;justify-self:center;align-self:center;padding:9px 16px 14px;background:transparent;border:0;box-shadow:none;overflow:hidden}
+.scene-motion::before{display:none}
+.scene-stage{padding:46px 30px 29px;overflow:hidden}
+.scene-motion svg{overflow:visible}
+.scene-note{background:transparent;border:0;padding:0 14px;margin:0;text-align:center;font-size:.82rem;line-height:1.55}
+.scene-note strong{font-size:1rem;margin-bottom:4px;color:#478e53}
+.motion-controls{justify-content:center;gap:10px;margin-top:11px}
+.motion-status{font-size:.72rem}
+.motion-toggle{min-height:34px;padding:5px 11px;font-size:.73rem}
+.about-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:stretch}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);gap:16px;padding:36px 0 32px}.scene-motion{order:2;max-width:500px}.about-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.scene-motion{padding:0 4px 12px}.scene-stage{padding:33px 13px 14px}.hero-copy h1{font-size:clamp(2.1rem,10vw,2.7rem)}.scene-note{padding:0 6px}.motion-controls{justify-content:center}}
+/* 터치 환경에는 회전 여백이 필요하지 않습니다. */
+@media (hover:none), (pointer:coarse){.scene-stage{padding:33px 13px 14px}}
+</style>
+</head>
+<body>
+<div class="notice">가상 포트폴리오 · 본 페이지의 모든 이력, 경험 및 창업 계획은 과제용 가상 설정입니다.</div>
+
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="최아연 포트폴리오 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#63a86b"/>
+        <path d="M9 23C8 13 14 8 24 8c0 9-4 16-15 15Z" fill="#f4ffe8"/>
+        <path d="M9 24 20 12" stroke="#4b8c55" stroke-width="1.6" fill="none"/>
+      </svg>
+      최아연 <small>PORTFOLIO</small>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks">메뉴 ☰</button>
+    <nav class="navlinks" id="navlinks" aria-label="주요 메뉴">
+      <a href="#home">홈</a>
+      <a href="#about">소개</a>
+      <a href="#experience">경험</a>
+      <a href="#project">창업 아이디어</a>
+      <a href="#roadmap">성장 계획</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Virtual student portfolio</div>
+        <h1>농업과 일상을 <span>잇는 사람</span></h1>
+        <p>
+          마트에서 과일을 설명하고 판매한 경험, 카페에서 계절별 메뉴와 식재료를 다뤄 본 경험을 바탕으로,
+          농가와 매장을 연결하는 농식품 창업을 꿈꾸고 있습니다.
+        </p>
+        <div class="name">
+          <strong>최아연</strong>
+          <span>가톨릭대학교 심리학과 · 경영학과 복수전공</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#project">창업 아이디어 보기</a>
+          <a class="btn secondary" href="#contact">연락하기</a>
+        </div>
+      </div>
+
+      <div class="scene-motion" aria-label="제철 과일을 소개하는 예비 농부" data-running="false">
+        <div class="scene-stage">
+          <div class="scene-motion-art" id="sceneMotionArt">
+            <svg viewBox="0 0 500 450" role="img" aria-labelledby="sceneTitle sceneDesc" xmlns="http://www.w3.org/2000/svg">
+              <title id="sceneTitle">사계절 과일을 가리키는 젊은 농부</title>
+              <desc id="sceneDesc">밀짚모자와 초록 멜빵바지를 입은 둥근 여자 캐릭터가 머리 위의 큼직한 과일들을 손가락으로 가리킵니다. 곁에는 화분이 있습니다.</desc>
+              <defs>
+                <radialGradient id="sceneGlow"><stop stop-color="#fff0c6"/><stop offset="1" stop-color="#fffaf2" stop-opacity="0"/></radialGradient>
+                <linearGradient id="berryRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9d9c"/><stop offset="1" stop-color="#e96b75"/></linearGradient>
+                <linearGradient id="peachPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0a4"/><stop offset=".55" stop-color="#ffc1ac"/><stop offset="1" stop-color="#f19a93"/></linearGradient>
+                <linearGradient id="orangeGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdf89"/><stop offset="1" stop-color="#f2a54f"/></linearGradient>
+                <linearGradient id="grapePurple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9bce9"/><stop offset="1" stop-color="#9985c8"/></linearGradient>
+                <linearGradient id="leafGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#afd38a"/><stop offset="1" stop-color="#6f9d68"/></linearGradient>
+                <linearGradient id="skinWarm" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffe3c9"/><stop offset="1" stop-color="#f5beaa"/></linearGradient>
+                <linearGradient id="hatGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffecb2"/><stop offset="1" stop-color="#e8bc79"/></linearGradient>
+                <linearGradient id="overallsGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7c88a"/><stop offset="1" stop-color="#769e70"/></linearGradient>
+                <filter id="sceneShadow" x="-35%" y="-35%" width="175%" height="185%"><feDropShadow dx="2" dy="7" stdDeviation="6" flood-color="#a88564" flood-opacity=".20"/></filter>
+              </defs>
+              <ellipse cx="250" cy="225" rx="246" ry="222" fill="url(#sceneGlow)"/>
+              <ellipse cx="251" cy="404" rx="193" ry="29" fill="#dbe7ca" opacity=".70"/>
+              <!-- 과일: 서로 다른 크기, 점선 없이 배치 -->
+              <g class="orbit-fruit" transform="translate(92 117) rotate(-13)" filter="url(#sceneShadow)">
+                <path d="M0-34C-29-47-56-29-51 1c4 25 30 50 51 61 21-11 47-36 51-61 5-30-22-48-51-35Z" fill="url(#berryRed)"/>
+                <path d="M0-32-35-44-18-48-22-61-1-49 12-64 17-47 36-48 19-31 2-39Z" fill="url(#leafGreen)"/>
+                <path d="M-36-13c-5 10-2 19 2 25" stroke="#fff5d9" stroke-width="5" stroke-linecap="round" opacity=".48" fill="none"/>
+                <g fill="#fff0b8"><ellipse cx="-23" cy="-8" rx="2.4" ry="4.5"/><ellipse cx="5" cy="-13" rx="2.4" ry="4.5"/><ellipse cx="29" cy="0" rx="2.4" ry="4.5"/><ellipse cx="-17" cy="20" rx="2.4" ry="4.5"/><ellipse cx="9" cy="15" rx="2.4" ry="4.5"/><ellipse cx="-2" cy="39" rx="2.4" ry="4.5"/><ellipse cx="24" cy="28" rx="2.4" ry="4.5"/></g>
+              </g>
+              <g class="orbit-fruit" transform="translate(243 82) rotate(8)" filter="url(#sceneShadow)">
+                <path d="M0-39C-31-55-57-33-57-3c0 32 24 53 57 61 32-8 57-30 57-61C57-34 31-55 0-39Z" fill="url(#peachPink)"/>
+                <path d="M0-39c-13 24-10 66 0 97" fill="none" stroke="#e59b87" stroke-width="2.6" stroke-linecap="round" opacity=".65"/>
+                <path d="M1-39c-2-12 3-19 8-26" fill="none" stroke="#97734b" stroke-width="4" stroke-linecap="round"/>
+                <path d="M8-52C29-71 50-63 57-54 43-36 21-36 8-52Z" fill="url(#leafGreen)"/>
+                <ellipse cx="-31" cy="-15" rx="9" ry="15" fill="#fff8e6" opacity=".42" transform="rotate(25 -31 -15)"/>
+              </g>
+              <g class="orbit-fruit" transform="translate(397 129) rotate(12)" filter="url(#sceneShadow)">
+                <ellipse rx="45" ry="41" fill="url(#orangeGold)"/>
+                <path d="M0-40c-3-9 2-17 4-20" stroke="#92724d" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M4-49c17-20 34-17 43-7-10 15-28 19-43 7Z" fill="url(#leafGreen)"/>
+                <ellipse cx="-22" cy="-13" rx="8" ry="12" fill="#fff4c3" opacity=".65" transform="rotate(30 -22 -13)"/>
+                <g fill="#da9846" opacity=".45"><circle cx="24" cy="13" r="1.6"/><circle cx="14" cy="27" r="1.6"/><circle cx="32" cy="-2" r="1.6"/><circle cx="-16" cy="25" r="1.6"/></g>
+              </g>
+              <g class="orbit-fruit" transform="translate(70 239) rotate(-15)" filter="url(#sceneShadow)">
+                <path d="M-40-12Q0 51 42-12Z" fill="#84b879" stroke="#6d9a62" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M-33-12Q0 40 35-12Z" fill="#ff9391" stroke="#e3efb6" stroke-width="4" stroke-linejoin="round"/>
+                <g fill="#896454"><ellipse cx="-14" cy="0" rx="2" ry="4" transform="rotate(-24 -14 0)"/><ellipse cx="0" cy="11" rx="2" ry="4"/><ellipse cx="15" cy="0" rx="2" ry="4" transform="rotate(24 15 0)"/></g>
+              </g>
+              <g class="orbit-fruit" transform="translate(429 245) rotate(12)" filter="url(#sceneShadow)">
+                <path d="M0-39c-6-10-1-16 5-22" stroke="#9a7959" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M1-43C-15-62-34-56-43-43-25-31-10-32 1-43Z" fill="url(#leafGreen)"/>
+                <g fill="url(#grapePurple)" stroke="#a28dcc" stroke-width=".7"><circle cx="-20" cy="-20" r="20"/><circle cx="19" cy="-20" r="19"/><circle cx="-20" cy="13" r="17"/><circle cx="20" cy="12" r="18"/><circle cx="0" cy="40" r="17"/><circle cx="0" cy="8" r="21"/></g>
+                <circle cx="-6" cy="1" r="5" fill="#fff" opacity=".3"/>
+              </g>
+              <!-- 작은 반짝임: 궤도나 점선은 없음 -->
+              <g fill="#edc16f"><path d="M151 53q3 12 13 14-10 2-13 13-3-11-13-13 10-2 13-14Z"/><path d="M345 49q2 8 9 10-7 1-9 9-2-8-9-9 7-2 9-10Z"/><path d="M141 191q3 10 12 12-9 2-12 12-3-10-12-12 9-2 12-12Z"/></g>
+              <!-- 식물 -->
+              <g transform="translate(101 349)" filter="url(#sceneShadow)">
+                <path d="M0 7Q-5-26 3-68" stroke="#789765" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M0-20C-35-17-45-41-43-55-13-54-3-42 0-20Z" fill="url(#leafGreen)"/>
+                <path d="M1-43C5-72 28-83 43-80 45-54 26-40 1-43Z" fill="url(#leafGreen)"/>
+                <path d="M-1-3C17-29 37-26 49-16 35 2 17 7-1-3Z" fill="#a9cb8e"/>
+                <path d="M-28 9h56l-8 41q-20 9-40 0Z" fill="#dda482"/><rect x="-32" y="3" width="64" height="13" rx="6" fill="#efbc96"/>
+                <ellipse cy="4" rx="24" ry="4" fill="#9e765d"/>
+              </g>
+              <!-- 둥근 여자 농부: 손가락과 시선이 오른쪽 위 과일을 향함 -->
+              <g filter="url(#sceneShadow)">
+                <ellipse cx="246" cy="403" rx="70" ry="10" fill="#a4b88d" opacity=".28"/>
+                <!-- 머리 뒤 양갈래 -->
+                <path d="M199 247q-36 26-29 65 6 14 21 9l31-40M281 244q34 24 31 56-4 17-18 15l-33-41" fill="#795e4d"/>
+                <circle cx="176" cy="306" r="5" fill="#f2bd76"/><circle cx="301" cy="300" r="5" fill="#f2bd76"/>
+                <!-- 신발과 다리 -->
+                <path d="M212 362h27v31h-27ZM254 362h27v31h-27Z" fill="#89a67a"/>
+                <path d="M210 387h27q8 16-4 17h-31q-10-5 8-17ZM254 387h27q18 12 10 17h-30q-12 0-7-17Z" fill="#b88a62"/>
+                <!-- 반팔과 팔 -->
+                <path d="M212 291q35-18 67 1l18 30-24 14h-70l-18-23Z" fill="#ffe4a4"/>
+                <path d="M200 307q-12 19-10 33l10 14" fill="none" stroke="#f4c4a8" stroke-width="17" stroke-linecap="round"/>
+                <path d="M279 300q22-7 33-25l25-38" stroke="#f5c8ad" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <!-- 손과 위를 향한 검지 -->
+                <path d="M331 241q-4-9 0-16l6-9 7 3 15-20q4-5 8-1 2 3-1 7l-17 24 2 6q-4 11-13 12Z" fill="url(#skinWarm)" stroke="#e9b196" stroke-width="1.1" stroke-linejoin="round"/>
+                <path d="M276 294l17 13 9-18-14-9Z" fill="#ffe4a4"/>
+                <!-- 멜빵바지 -->
+                <path d="M211 295h10v26h-10ZM267 295h10v26h-10Z" fill="#86ae79"/>
+                <path d="M205 318q40-9 79 0l5 39q0 16-14 17h-22l-7-12-7 12h-22q-15 0-16-17Z" fill="url(#overallsGreen)"/>
+                <rect x="231" y="329" width="30" height="21" rx="7" fill="#b7d29b"/><path d="M234 335h24" stroke="#eef4d4" stroke-width="1.6"/>
+                <g fill="#fbe0a2"><circle cx="216" cy="320" r="3.3"/><circle cx="273" cy="320" r="3.3"/></g>
+                <!-- 얼굴과 모자 -->
+                <rect x="235" y="277" width="22" height="23" rx="9" fill="#f2bf9f"/>
+                <ellipse cx="245" cy="248" rx="58" ry="50" fill="#765b4b"/>
+                <circle cx="191" cy="253" r="10" fill="#f4c3a8"/><circle cx="299" cy="253" r="10" fill="#f4c3a8"/>
+                <ellipse cx="246" cy="252" rx="49" ry="43" fill="url(#skinWarm)"/>
+                <path d="M197 248q-1-32 26-44 36-14 65 11 10 9 10 26-15-6-26-22-25 23-75 29Z" fill="#785e4b"/>
+                <!-- 시선은 오른쪽 위 -->
+                <ellipse cx="232" cy="249" rx="5" ry="7" fill="#fff8ed"/><ellipse cx="267" cy="246" rx="5" ry="7" fill="#fff8ed"/>
+                <circle cx="234" cy="247" r="3.2" fill="#514138"/><circle cx="269" cy="244" r="3.2" fill="#514138"/>
+                <path d="M247 250l3 4" stroke="#d39c85" stroke-width="1.8" stroke-linecap="round"/>
+                <ellipse cx="216" cy="262" rx="9" ry="5" fill="#ef9d96" opacity=".7"/><ellipse cx="279" cy="260" rx="9" ry="5" fill="#ef9d96" opacity=".7"/>
+                <path d="M244 265q9 10 18-2" fill="none" stroke="#b96e65" stroke-width="2.4" stroke-linecap="round"/>
+                <g transform="rotate(-9 243 209)">
+                  <ellipse cx="243" cy="210" rx="77" ry="21" fill="url(#hatGold)"/>
+                  <path d="M199 207q-5-45 24-52 18-5 38 0 29 9 27 50Z" fill="url(#hatGold)"/>
+                  <path d="M199 198q43 10 89 0v10q-44 12-89 0Z" fill="#8db080"/>
+                  <path d="M175 210q66 30 136-1" fill="none" stroke="#d8b17a" stroke-width="1.6" opacity=".8"/>
+                  <path d="M278 203q15-11 19 1-5 10-19-1Z" fill="#b9d6a1"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="scene-note"><strong>사계절을 잇는 작은 꿈</strong>다양한 제철 과일은 농업의 가능성을, 과일을 가리키는 젊은 농부와 작은 식물은 새로운 도전과 성장을 표현합니다.</div>
+        <div class="motion-controls">
+          <span class="motion-status" role="status" aria-live="polite"></span>
+          <button class="motion-toggle" type="button" aria-controls="sceneMotionArt" aria-pressed="false" hidden>움직임 멈춤</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap stats">
+      <div class="stat"><strong>1~2년</strong><span>마트 과일 판매 경험</span></div>
+      <div class="stat"><strong>약 3년</strong><span>카페 실무 경험</span></div>
+      <div class="stat"><strong>4계절</strong><span>제철 과일 창업 구상</span></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">01 / About me</div>
+        <h2>안녕하세요, 최아연입니다.</h2>
+        <p>현장에서 발견한 작은 불편을 새로운 사업의 기회로 발전시키고 싶은 대학생입니다.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="panel">
+          <div class="story-copy">
+            <h3>과일에서 시작된 관심</h3>
+            <p>마트에서 여러 종류의 과일을 판매하며 품종과 제철, 맛의 차이를 고객에게 설명하는 경험을 했습니다. 이후 카페에서 근무하며 계절마다 달라지는 음료와 디저트 메뉴, 그리고 과일의 손질과 품질 관리가 매장 운영에 미치는 영향을 접했습니다.</p>
+            <p>이러한 경험을 통해 농산물이 생산되는 과정부터 매장과 소비자에게 전달되는 과정까지 관심을 갖게 되었습니다. 앞으로 농가와 카페를 연결하는 제철 과일 공급 사업을 구체화하고 싶습니다.</p>
+          </div>
+
+
+        </article>
+
+        <aside class="panel profile">
+          <h3>기본 정보</h3>
+          <dl>
+            <dt>이름</dt>
+            <dd>최아연</dd>
+            <dt>학교 및 전공</dt>
+            <dd>가톨릭대학교 심리학과<br>경영학과 복수전공</dd>
+            <dt>관심 분야</dt>
+            <dd>농업 · 농산물 유통 · 식품 가공 · 창업</dd>
+            <dt>현재 목표</dt>
+            <dd>농식품 창업 아이디어 탐색 및 검증</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">02 / Experience</div>
+        <h2>현장에서 쌓은 경험</h2>
+        <p>소비자와 매장의 관점을 모두 이해하게 된 두 가지 경험입니다.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">마트 아르바이트</span>
+            <span class="muted">1~2년</span>
+          </div>
+          <h3>과일 판매 및 고객 응대</h3>
+          <p>다양한 과일을 직접 접하고 고객에게 제품의 특징을 설명하며 판매를 지원했습니다.</p>
+          <ul>
+            <li>과일의 맛, 품종, 제철 등 상품 정보 안내</li>
+            <li>고객의 기호와 용도에 맞는 과일 추천</li>
+            <li>상품 진열 및 매장 판매 업무 경험</li>
+          </ul>
+          <button class="text-btn" type="button" data-detail="market">경험 상세보기 ↗</button>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag peach">카페 아르바이트</span>
+            <span class="muted">약 3년</span>
+          </div>
+          <h3>음료 제조 및 매장 운영</h3>
+          <p>여러 카페의 운영 환경을 경험하며 계절별 메뉴와 식재료 활용에 관심을 키웠습니다.</p>
+          <ul>
+            <li>커피 및 음료 제조, 고객 응대</li>
+            <li>계절별 신메뉴와 과일 활용 방식 관찰</li>
+            <li>식재료 손질, 보관 및 매장 운영 경험</li>
+          </ul>
+          <button class="text-btn" type="button" data-detail="cafe">경험 상세보기 ↗</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">03 / Business concept</div>
+        <h2>계절은 바뀌어도, 거래처는 그대로.</h2>
+        <p>카페와 베이커리를 위한 제철 과일 정기 공급 서비스를 구상하고 있습니다.</p>
+      </div>
+
+      <article class="project">
+        <div class="project-main">
+          <span class="tag">가상 창업 구상 · 기획 단계</span>
+          <h3>Season Farm<br><span style="font-size:1rem;letter-spacing:0;font-weight:600;color:var(--muted)">시즌팜 | 제철 과일 공급 파트너</span></h3>
+          <p>여러 산지의 농가를 연결하여 카페와 베이커리에 계절별 과일을 안정적으로 공급합니다. 메뉴에 적합한 품질과 규격을 선택하고, 손질과 가공을 통해 매장의 부담을 줄이는 것이 목표입니다.</p>
+          <button class="btn" type="button" data-detail="project">사업 아이디어 상세보기 ↗</button>
+        </div>
+        <div class="project-visual">
+          <div class="eyebrow">Seasonal selection</div>
+          <div class="season-grid">
+            <div class="season"><i aria-hidden="true">🍓</i><b>봄</b><span>딸기 · 참외</span></div>
+            <div class="season"><i aria-hidden="true">🍑</i><b>여름</b><span>복숭아 · 자두 · 수박</span></div>
+            <div class="season"><i aria-hidden="true">🍇</i><b>가을</b><span>무화과 · 포도 · 사과</span></div>
+            <div class="season"><i aria-hidden="true">🍊</i><b>겨울</b><span>감귤 · 딸기 · 키위</span></div>
+          </div>
+          <small>품종 및 재배 방식에 따라 실제 출하 시기는 달라질 수 있습니다.</small>
+        </div>
+      </article>
+
+      <div class="skills">
+        <div class="skill"><b>01. 제철 과일 공급</b><p>계절별 메뉴에 맞춘 농가 연결과 정기 납품</p></div>
+        <div class="skill"><b>02. 메뉴 맞춤형 상품</b><p>케이크용 규격 과일, 음료용 정량 큐브 및 과육</p></div>
+        <div class="skill"><b>03. 농가와의 동반 성장</b><p>다양한 등급의 과일 활용 및 사전 수요 기반 공급</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">04 / Roadmap</div>
+        <h2>유통에서 생산까지</h2>
+        <p>작게 시작해 수요를 확인한 뒤 농업 생산으로 확장하는 것을 목표로 합니다.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span>STEP 01 · 탐색</span>
+          <h3>현장 조사와 농가 연결</h3>
+          <p>카페의 과일 구매 방식과 어려움을 조사하고 소규모 농가·매장의 협력 가능성을 확인합니다.</p>
+        </article>
+        <article class="step">
+          <span>STEP 02 · 검증</span>
+          <h3>정기 납품 및 상품 개발</h3>
+          <p>소규모 납품을 시험하고, 전문 가공업체와 협력하여 손질 과일과 메뉴용 상품의 수익성을 검증합니다.</p>
+        </article>
+        <article class="step">
+          <span>STEP 03 · 확장</span>
+          <h3>계약재배와 자체 농장</h3>
+          <p>수요와 수익이 확인되면 계약재배 및 자체 농장 운영을 검토하며 생산·가공·유통으로 확장합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap contact-box">
+      <div>
+        <div class="eyebrow">05 / Contact</div>
+        <h2>농업의 새로운 가능성을 함께.</h2>
+        <p>농식품 창업과 관련된 아이디어 및 협업에 관심이 있습니다.</p>
+      </div>
+      <a href="mailto:choiayeon1255@gmail.com">choiayeon1255@gmail.com ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© 최아연 · 가상 대학생 포트폴리오</span>
+    <span>본 사이트의 모든 이력, 경험, 창업 계획은 과제용 가상 설정입니다.</span>
+  </div>
+</footer>
+
+<dialog id="detailDialog" aria-labelledby="detailTitle">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow" id="detailLabel"></div>
+        <h2 id="detailTitle"></h2>
+      </div>
+      <button class="close" type="button" aria-label="상세보기 닫기">×</button>
+    </div>
+    <div class="dialog-body" id="detailBody"></div>
+    <p class="dialog-note">과제용 가상 이력 및 창업 계획입니다. 실제 사업 운영 실적을 의미하지 않습니다.</p>
+  </div>
+</dialog>
+
+<script>
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('#navlinks');
+
+function closeMenu(){
+  if(!nav || !toggle) return;
+  nav.classList.remove('open');
+  toggle.setAttribute('aria-expanded','false');
+  toggle.textContent='메뉴 ☰';
+}
+
+if(toggle && nav){
+  toggle.addEventListener('click',()=>{
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '닫기 ×' : '메뉴 ☰';
+  });
+
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeMenu));
+
+  const mq = window.matchMedia('(max-width: 600px)');
+  if(mq.addEventListener){
+    mq.addEventListener('change', closeMenu);
+  }else if(mq.addListener){
+    mq.addListener(closeMenu);
+  }
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && nav.classList.contains('open')){
+      closeMenu();
+      toggle.focus();
+    }
+  });
+}
+
+const details = {
+  market:{
+    label:'Experience / 01',
+    title:'마트 과일 판매 경험',
+    body:`
+      <p>근무 기간: 1~2년 (가상 설정)</p>
+      <h3>주요 업무</h3>
+      <ul>
+        <li>계절과 품종에 따라 달라지는 과일의 특징을 고객에게 설명하고 판매를 지원했습니다.</li>
+        <li>선물용, 간식용 등 구매 목적에 맞는 상품을 안내하고 진열 상태를 관리했습니다.</li>
+      </ul>
+      <h3>배운 점</h3>
+      <p>같은 과일이라도 맛, 외형, 가격, 숙도에 따라 구매 목적이 달라질 수 있다는 점을 알게 되었습니다. 농산물의 가치는 생산뿐 아니라 판매 과정에서도 만들어진다고 느꼈습니다.</p>
+      <h3>창업과의 연결</h3>
+      <p>과일의 특성을 이해하고 사용 목적에 맞게 선별하여 공급하는 아이디어의 출발점이 되었습니다.</p>
+    `
+  },
+  cafe:{
+    label:'Experience / 02',
+    title:'카페 음료 제조 및 매장 운영',
+    body:`
+      <p>근무 기간: 약 3년 (가상 설정)</p>
+      <h3>주요 업무</h3>
+      <ul>
+        <li>음료 제조, 고객 응대, 식재료 관리 등 카페의 일상적인 운영을 경험했습니다.</li>
+        <li>계절별 신메뉴에 활용되는 과일과 제조 방식의 변화를 관찰했습니다.</li>
+      </ul>
+      <h3>배운 점</h3>
+      <p>과일의 상태와 규격, 손질 시간, 보관 방법은 매장의 작업 효율과 메뉴 품질에 영향을 줄 수 있습니다. 좋은 식재료를 공급하는 것뿐 아니라 쉽게 사용할 수 있도록 제공하는 것도 중요하다고 생각했습니다.</p>
+      <h3>창업과의 연결</h3>
+      <p>신메뉴에 맞는 제철 과일을 안정적으로 공급하고, 음료와 디저트의 용도에 맞게 가공한 상품을 제공하는 사업을 구상하게 되었습니다.</p>
+    `
+  },
+  project:{
+    label:'Business concept / Season Farm',
+    title:'시즌팜 사업 구상',
+    body:`
+      <p>기획 단계의 가상 농식품 창업 프로젝트입니다.</p>
+      <h3>문제 정의</h3>
+      <p>카페와 베이커리는 계절별 신메뉴에 적합한 과일을 확보해야 하며, 품질 편차와 손질·보관 부담을 겪을 수 있습니다. 개별 농가는 작물의 출하 시기에 맞는 판로를 확보해야 합니다.</p>
+      <h3>핵심 서비스</h3>
+      <ul>
+        <li>여러 농가를 연결하여 계절별 과일을 정기 공급</li>
+        <li>케이크용 규격 과일, 음료용 큐브, 가공용 과일 등 용도별 상품 구성</li>
+        <li>신메뉴 출시 전 샘플 제공과 물량 사전 협의</li>
+      </ul>
+      <h3>수익 모델</h3>
+      <p>농산물 납품 마진을 중심으로 시작하고, 시장 수요가 검증되면 가공 상품과 정기 공급 계약으로 확장합니다.</p>
+      <h3>장기 방향</h3>
+      <p>반복적인 수요가 확인된 작물을 중심으로 계약재배를 추진하고, 이후 자체 생산을 검토합니다. 품질 관리와 물류비, 식품 안전 기준 및 수익성 검증이 선행되어야 합니다.</p>
+    `
+  }
+};
+
+const dialog = document.querySelector('#detailDialog');
+const closeBtn = document.querySelector('.close');
+let opener = null;
+
+document.querySelectorAll('[data-detail]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const item = details[button.dataset.detail];
+    if(!item || !dialog) return;
+    opener = button;
+    document.querySelector('#detailLabel').textContent = item.label;
+    document.querySelector('#detailTitle').textContent = item.title;
+    document.querySelector('#detailBody').innerHTML = item.body;
+    dialog.showModal();
+    document.body.classList.add('modal-open');
+    if(closeBtn) closeBtn.focus();
+  });
+});
+
+if(closeBtn && dialog){
+  closeBtn.addEventListener('click',()=>dialog.close());
+
+  dialog.addEventListener('click',e=>{
+    if(e.target === dialog){
+      const rect = dialog.getBoundingClientRect();
+      const clickedInDialog = rect.top <= e.clientY && e.clientY <= rect.top + rect.height && rect.left <= e.clientX && e.clientX <= rect.left + rect.width;
+      if(!clickedInDialog) dialog.close();
+    }
+  });
+
+  dialog.addEventListener('close',()=>{
+    document.body.classList.remove('modal-open');
+    if(opener) opener.focus();
+  });
+}
+
+/* 첫 화면 일러스트 전용 모션: 7초 부유, 마우스 추적, 스크롤, 접근성. */
+(() => {
+  const scene = document.querySelector('.scene-motion');
+  if (!scene) return;
+  const art = scene.querySelector('.scene-motion-art');
+  const stage = scene.querySelector('.scene-stage');
+  const button = scene.querySelector('.motion-toggle');
+  const status = scene.querySelector('.motion-status');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const PERIOD = 7000, FLOAT = 5, MAX_TILT = 4, MAX_SCROLL = 20;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  let paused = false, frame = null, last = null, elapsed = 0;
+  let x = 0, y = 0, tilt = 0, scrollY = 0;
+  let targetX = 0, targetY = 0, targetTilt = 0;
+
+  function canRun() { return !paused && !reduced.matches && !document.hidden; }
+  function clearPointer() { targetX = targetY = targetTilt = 0; }
+  function updateControls() {
+    button.hidden = false;
+    button.disabled = reduced.matches;
+    button.textContent = reduced.matches ? '움직임 줄이기 적용 중' : paused ? '움직임 재생' : '움직임 멈춤';
+    button.setAttribute('aria-pressed', String(paused || reduced.matches));
+    status.textContent = reduced.matches ? '기기 설정에 따라 정지된 그림입니다.' : paused ? '움직임이 정지되었습니다.' : fine.matches ? '마우스를 움직이거나 스크롤해 보세요.' : '스크롤해 보세요.';
+  }
+  function stop(resetPose = false) {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    last = null; // 숨겨진 동안의 시간은 다음 프레임에 더하지 않습니다.
+    scene.dataset.running = 'false';
+    clearPointer();
+    if (resetPose) {
+      elapsed = x = y = tilt = scrollY = 0;
+      art.style.transform = 'none';
+    }
+  }
+  function request() {
+    if (canRun() && frame === null) frame = requestAnimationFrame(draw);
+  }
+  function draw(timestamp) {
+    frame = null;
+    if (!canRun()) { stop(paused || reduced.matches); return; }
+    const dt = last === null ? 0 : Math.max(0, timestamp - last);
+    last = timestamp;
+    elapsed = (elapsed + dt) % PERIOD;
+    const blend = 1 - Math.exp(-Math.min(dt, 100) / 150);
+    // 실제 경과 시간에 따라 정현파를 계산합니다. 프레임률과 무관합니다.
+    const floatY = Math.sin(elapsed * 2 * Math.PI / PERIOD) * FLOAT;
+    const targetScroll = -clamp(window.scrollY * 0.10, 0, MAX_SCROLL);
+    scrollY += (targetScroll - scrollY) * blend;
+    if (fine.matches) {
+      x += (targetX - x) * blend;
+      y += (targetY - y) * blend;
+      tilt += (targetTilt - tilt) * blend;
+    } else {
+      x = y = tilt = 0;
+    }
+    const rotation = clamp(tilt, -MAX_TILT, MAX_TILT);
+    const offsetY = floatY + y + clamp(scrollY, -MAX_SCROLL, 0);
+    art.style.transform = `translate3d(${x.toFixed(3)}px, ${offsetY.toFixed(3)}px, 0) rotate(${rotation.toFixed(3)}deg)`;
+    scene.dataset.running = 'true';
+    request();
+  }
+  stage.addEventListener('pointermove', event => {
+    if (!canRun() || !fine.matches || event.pointerType !== 'mouse') return;
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = clamp((event.clientX - rect.left) / rect.width * 2 - 1, -1, 1);
+    const ny = clamp((event.clientY - rect.top) / rect.height * 2 - 1, -1, 1);
+    targetX = nx * 5;
+    targetY = ny * 3;
+    targetTilt = nx * MAX_TILT;
+  }, {passive:true});
+  stage.addEventListener('pointerleave', clearPointer);
+  stage.addEventListener('pointercancel', clearPointer);
+  window.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse') {
+      clearPointer(); x = y = tilt = 0;
+    }
+  }, {passive:true});
+  button.addEventListener('click', () => {
+    if (reduced.matches) return;
+    paused = !paused;
+    if (paused) stop(true); else request();
+    updateControls();
+  });
+  function preferenceChanged() {
+    stop(true); updateControls(); request();
+  }
+  for (const query of [reduced, fine]) {
+    if (query.addEventListener) query.addEventListener('change', preferenceChanged);
+    else query.addListener(preferenceChanged);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop(); else request();
+  });
+  window.addEventListener('pagehide', () => stop());
+  window.addEventListener('pageshow', request);
+  updateControls();
+  request();
+})();
+</script>
+</body>
+</html>
