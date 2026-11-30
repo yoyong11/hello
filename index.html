@@ -409,6 +409,26 @@ dialog,.close{background:#EED4AD;color:var(--text)}
 @media(max-width:900px){.business-plans{grid-template-columns:1fr}}
 @media(max-width:600px){.business-plans .skill,.plan-validation{padding:20px}.business-plan-heading{margin-top:30px}}
 
+
+/* Larger falling fruit */
+.falling-item.fruit {
+  width: calc(27px * var(--scale));
+  height: calc(27px * var(--scale));
+}
+@media (max-width:600px) {
+  .falling-item.fruit { width:calc(24px * var(--scale)); height:calc(24px * var(--scale)); }
+}
+
+
+/* Fruit pop: decorative effects remain behind all content. */
+.falling-item.is-popped{visibility:hidden;pointer-events:none;animation-play-state:paused!important}
+.fruit-pop{position:absolute;width:0;height:0;pointer-events:none;z-index:2}
+.fruit-pop i{position:absolute;left:0;top:0;width:var(--size);height:var(--size);border-radius:50%;background:var(--color);animation:fruit-burst .55s cubic-bezier(.12,.65,.3,1) both}
+.fruit-pop::after{content:"";position:absolute;left:-12px;top:-12px;width:24px;height:24px;border:2px solid var(--ring);border-radius:50%;animation:fruit-ring .45s ease-out both}
+@keyframes fruit-burst{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.15);opacity:0}}
+@keyframes fruit-ring{from{transform:scale(.4);opacity:.9}to{transform:scale(2.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fruit-pop,.fruit-pop::after,.fruit-pop i{display:none;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -808,6 +828,8 @@ if(closeBtn && dialog){
     leaf: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C5 4 2 10 2 15c0 4 3 7 7 7 6 0 11-5 13-18-4-1-7-2-10-2Z" fill="#527C43"/><path d="M7 19c3-4 6-7 11-11" stroke="#315B36" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>`,
     berry: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 4c-4 0-7 3-7 7 0 5 4 9 7 9s7-4 7-9c0-4-3-7-7-7Z" fill="#B44847"/><path d="M12 5c1-2 3-3 5-4-1 3-2 4-5 4Z" fill="#527C43"/></svg>`,
     citrus: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="13" r="7" fill="#E48E2D"/><path d="M12 6c.4-2 1.2-3.3 2.5-4.5" stroke="#8A5D2D" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M14.2 3.4c2.3-.8 4.1-.2 5.3 1.1-2 .9-3.9.6-5.3-1.1Z" fill="#527C43"/></svg>`,
+    strawberry: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 6C5 2 1 7 3.8 13c1.8 4 5 7.6 8.2 9 3.2-1.4 6.4-5 8.2-9C23 7 19 2 12 6Z" fill="#DA4F56"/><path d="M12 7 5 4l4-.6L12 1l2 3 5 .3-6 3Z" fill="#527C43"/><path d="M6.8 9.2q-1.3 2.1 .2 4.6" stroke="#FFB5A5" stroke-width="1.4" fill="none" stroke-linecap="round"/><g fill="#FFE5A2"><ellipse cx="9" cy="10" rx=".6" ry="1"/><ellipse cx="15" cy="9" rx=".6" ry="1"/><ellipse cx="13" cy="14" rx=".6" ry="1"/><ellipse cx="7.5" cy="15" rx=".6" ry="1"/><ellipse cx="17" cy="14" rx=".6" ry="1"/><ellipse cx="11" cy="18" rx=".6" ry="1"/></g></svg>`,
+    grape: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 6Q10 2 14 1" stroke="#805637" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M12 5Q17-.3 22 3q-3 5-10 2Z" fill="#527C43"/><g fill="#7960A5" stroke="#604981" stroke-width=".35"><circle cx="7.5" cy="8.5" r="4.2"/><circle cx="16" cy="8.5" r="4.2"/><circle cx="8.4" cy="14.3" r="4"/><circle cx="15.7" cy="14.3" r="4"/><circle cx="12" cy="19.1" r="3.8"/><circle cx="12" cy="10.5" r="4.2" fill="#9677BA"/></g><g fill="#D9C4EC" opacity=".8"><circle cx="6.1" cy="7.2" r="1.1"/><circle cx="10.7" cy="9.1" r="1.15"/><circle cx="11" cy="18" r=".9"/></g></svg>`,
     peach: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 5c-4 0-7 3.3-7 7.5 0 4.6 3.3 8 7 8s7-3.4 7-8C19 8.3 16 5 12 5Z" fill="#D77D5F"/><path d="M12 5c-.9 1.6-1.1 6.5 0 15" stroke="#B47D66" stroke-width="1.2" opacity=".6" fill="none"/><path d="M12 5c.4-2.3 1.4-3.4 2.8-4.4" stroke="#8A5D2D" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M14.5 2.1c2.2-1.1 4.3-.7 5.5.4-1.7 1.3-3.8 1.5-5.5-.4Z" fill="#527C43"/></svg>`
   };
 
@@ -815,11 +837,12 @@ if(closeBtn && dialog){
     bg.innerHTML = '';
     items.length = 0;
     const count = window.innerWidth < 700 ? 14 : 24;
-    const types = ['leaf','berry','citrus','peach'];
+    const types = ['leaf','berry','citrus','peach','strawberry','grape','leaf'];
     for(let i=0;i<count;i++){
       const type = types[i % types.length];
       const el = document.createElement('div');
       el.className = `falling-item ${type === 'leaf' ? 'leaf' : 'fruit'}`;
+      el.dataset.fruitType = type;
       const left = Math.random() * 100;
       const scale = (0.8 + Math.random() * 1.25).toFixed(2);
       const dur = (14 + Math.random() * 18).toFixed(2) + 's';
@@ -843,7 +866,71 @@ if(closeBtn && dialog){
     const play = !reduce.matches && !document.hidden;
     items.forEach(item => item.style.animationPlayState = play ? 'running' : 'paused');
     bg.style.opacity = play ? '1' : '.65';
+    if(!play) bg.querySelectorAll('.fruit-pop').forEach(el=>el.remove());
   }
+
+
+  // The background remains pointer-events:none. Only clicks on free background
+  // space are hit-tested against fruit, so menu links, cards and text stay usable.
+  const palette = {
+    berry:['#B44847','#F9B49A','#FFE4A3'],
+    citrus:['#E48E2D','#F8C655','#FFE9AC'],
+    peach:['#D77D5F','#F6B39E','#FFE0BA'],
+    strawberry:['#DA4F56','#F38A92','#FFE5A2'],
+    grape:['#7960A5','#B59BD9','#D9C4EC']
+  };
+  function popFruit(fruit, rect){
+    if (fruit.classList.contains('is-popped')) return;
+    fruit.classList.add('is-popped');
+    if (!reduce.matches && !document.hidden) {
+      const burst = document.createElement('div');
+      burst.className = 'fruit-pop';
+      burst.style.left = `${rect.left + rect.width/2}px`;
+      burst.style.top = `${rect.top + rect.height/2}px`;
+      const colors = palette[fruit.dataset.fruitType];
+      burst.style.setProperty('--ring', colors[0]);
+      for(let j=0;j<12;j++){
+        const dot = document.createElement('i');
+        const angle = j*Math.PI/6 + Math.random()*.18;
+        const distance = 20 + Math.random()*34;
+        dot.style.setProperty('--dx', `${Math.cos(angle)*distance}px`);
+        dot.style.setProperty('--dy', `${Math.sin(angle)*distance}px`);
+        dot.style.setProperty('--size', `${3+Math.random()*5}px`);
+        dot.style.setProperty('--color', colors[j%colors.length]);
+        burst.appendChild(dot);
+      }
+      bg.appendChild(burst);
+      setTimeout(()=>burst.remove(), 600);
+    }
+    // Restart above the viewport, retaining the original size and fall speed.
+    setTimeout(()=>{
+      if(!fruit.isConnected) return;
+      fruit.style.animation = 'none';
+      fruit.style.setProperty('--delay', '0s');
+      fruit.style.left = `${Math.random()*100}vw`;
+      void fruit.offsetWidth;
+      fruit.classList.remove('is-popped');
+      fruit.style.animation = '';
+      fruit.style.animationPlayState = reduce.matches || document.hidden ? 'paused' : 'running';
+    }, 650);
+  }
+  function backgroundClick(event){
+    if(event.button !== 0 || event.defaultPrevented || document.hidden) return;
+    if(document.querySelector('dialog[open]')) return;
+    const target = event.target;
+    if(!(target instanceof Element) || target.closest('a,button,input,textarea,select,label,header,.notice,.panel,.card,.project,.step,.skill,.plan-validation,.contact-box,.stat,h1,h2,h3,h4,p,span,strong,li,dl,small,svg')) return;
+    if(window.getSelection()?.toString()) return;
+    for(let i=items.length-1;i>=0;i--){
+      const fruit = items[i];
+      if(!fruit.classList.contains('fruit') || fruit.classList.contains('is-popped')) continue;
+      const rect = fruit.getBoundingClientRect();
+      if(rect.width && rect.height && event.clientX>=rect.left && event.clientX<=rect.right && event.clientY>=rect.top && event.clientY<=rect.bottom){
+        popFruit(fruit,rect);
+        break;
+      }
+    }
+  }
+  document.addEventListener('click', backgroundClick);
 
   let resizeTimer = null;
   window.addEventListener('resize', () => {
