@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="가상 대학생 최아연의 농식품 창업 포트폴리오">
 <title>최아연 | 농업과 일상을 잇는 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800&amp;display=swap" rel="stylesheet">
 <style>
  :root{
   --bg:#FFFFFF; --paper:#FFFFFF; --paper-2:#F5EFE6; --card:#FFFFFF;
@@ -428,6 +431,25 @@ dialog,.close{background:#EED4AD;color:var(--text)}
 @keyframes fruit-burst{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.15);opacity:0}}
 @keyframes fruit-ring{from{transform:scale(.4);opacity:.9}to{transform:scale(2.5);opacity:0}}
 @media(prefers-reduced-motion:reduce){.fruit-pop,.fruit-pop::after,.fruit-pop i{display:none;animation:none!important}}
+
+
+/* 메인 영문 제목: 부드러운 세리프체, 모바일에서 한 단계 더 굵게 */
+.hero-copy{min-width:0;max-width:100%}
+.hero-copy h1{
+  font-family:"Fraunces",Georgia,"Times New Roman",serif;
+  font-weight:700;
+  font-size:clamp(3rem,7.3vw,5.6rem);
+  line-height:1.12;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+  word-break:normal;
+  -webkit-text-stroke:0;
+  text-shadow:none;
+}
+.hero-copy h1 span{font:inherit;color:var(--primary-deep);display:block;text-wrap:balance}
+@media(max-width:600px){
+  .hero-copy h1{font-weight:800;font-size:clamp(2.05rem,8.6vw,3.25rem);line-height:1.14;letter-spacing:-.035em}
+}
 
 </style>
 </head>
